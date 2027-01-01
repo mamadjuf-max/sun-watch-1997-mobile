@@ -1,0 +1,26 @@
+ {
+  "name": "Sun Watch 1997",
+  "short_name": "Sun Watch",
+  "description": "Horaires de prière hebdomadaires (jeu. soir → jeu. soir) pour les 46 départements du Sénégal.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0284c7",
+  "theme_color": "#081b3e",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

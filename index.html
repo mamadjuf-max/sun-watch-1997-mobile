@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#081b3e" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Sun Watch 1997</title>
+</head>
+<body>
+  <button class="menu-btn" id="openDrawerBtn" aria-label="Menu">≡</button>
+
+  <main class="app">
+    <header class="header">
+      <h1 class="title" id="headerTitle">Heures de prière<br>— Fatick</h1>
+      <p class="subtitle" id="cycleSubtitle"></p>
+    </header>
+
+    <section class="card card-prev">
+      <div class="card-label">Prière précédente</div>
+      <div class="prayer-name" id="prevName">—</div>
+      <div class="prayer-time" id="prevTime">--:--</div>
+      <div class="prayer-meta" id="prevMeta">Médiane semaine (jeu. → jeu.)</div>
+    </section>
+
+    <section class="card card-next">
+      <div class="card-label">Prochaine prière</div>
+      <div class="prayer-name" id="nextName">—</div>
+      <div class="prayer-time" id="nextTime">--:--</div>
+      <div class="prayer-meta" id="nextMeta"></div>
+    </section>
+  </main>
+
+  <section class="sheet hidden" id="deptSheet">
+    <div class="handle"></div>
+    <h2 class="sheet-title" id="sheetTitle">Choisissez votre département</h2>
+    <p class="sheet-sub">4 départements les plus proches :</p>
+    <div class="dept-grid" id="deptGrid"></div>
+    <button class="keep-btn" id="keepBtn">Rester sur Fatick</button>
+  </section>
+
+  <div class="backdrop hidden" id="backdrop"></div>
+  <aside class="drawer hidden" id="drawer">
+    <div class="drawer-top">
+      <h2 class="drawer-title">Les 5 prières</h2>
+      <button class="close-btn" id="closeDrawerBtn" aria-label="Fermer">×</button>
+    </div>
+    <div id="drawerPrayers"></div>
+
+    <hr class="drawer-divider" />
+    <button class="drawer-link" data-panel="decouvrir">Découvrir</button>
+    <button class="drawer-link" data-panel="apropos">À propos de moi</button>
+    <button class="drawer-link" data-panel="plus">Plus</button>
+
+    <div class="drawer-panel hidden" id="panel-decouvrir">
+      Cycle hebdomadaire du jeudi soir (Timis) au jeudi soir basé sur la médiane solaire des 7 jours et les horaires fixes locaux (Tisbaar 14:15, Takusaan 16:45 / 17:00).
+    </div>
+
+    <div class="drawer-panel hidden" id="panel-apropos">
+      Sun Watch 1997 — Après avoir pris le relais comme enseignant à Birkelane (SMS hebdomadaires, fiche imprimée et PNG partagé sur WhatsApp), le retour à Fatick auprès de l’imam Niang — ancien professeur de géographie qui observe le soleil depuis 1997 — a ouvert une mission simple : noter le lever du soleil pendant un mois entier pour comprendre et transmettre des horaires fidèles.
+      <br /><br />
+      <button type="button" id="openConceptorBtn" style="background: none; border: none; color: var(--gold); text-decoration: underline; padding: 0; font-size: 14px; font-weight: 600; cursor: pointer;">
+        À propos du concepteur
+      </button>
+      <div id="conceptorCard" class="hidden" style="margin-top: 10px; padding: 12px; border-radius: 12px; background: #081b3e; border: 1px solid rgba(250, 204, 21, 0.45); color: #ffffff;">
+        <div style="font-weight: 800;">Conceptor M A DIOUF @2026</div>
+        <div style="margin-top: 4px; color: var(--subtle);">
+          Contact : <a href="tel:+221773006365" style="color: var(--gold); text-decoration: none;">773006365</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-panel hidden" id="panel-plus">
+      <div>Marge de précaution (ihtiyat) Subë &amp; Timis :</div>
+      <div class="seg-row">
+        <button class="seg-btn" id="margin4Btn">+4 min</button>
+        <button class="seg-btn" id="margin5Btn">+5 min</button>
+      </div>
+
+      <hr class="drawer-divider" />
+      <div style="font-weight:700; color:#fff; margin-bottom:6px;">
+        Horaires mosquée (<span id="adminCycleKey"></span>)
+      </div>
+      <div id="adminInputs" style="display:grid; gap:6px; margin-bottom:8px;"></div>
+      <div class="seg-row">
+        <button class="seg-btn active" id="saveOverrideBtn">Enregistrer</button>
+        <button class="seg-btn" id="clearOverrideBtn">Réinitialiser</button>
+      </div>
+      <button class="seg-btn" id="whatsappShareBtn" style="width:100%;">
+        Partager sur WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <script src="engine.js" defer></script>
+  <script src="ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+:root {
+  --bg: #081b3e;
+  --drawer: #0b224d;
+  --card-muted: #1c355e;
+  --gold: #facc15;
+  --text-light: #ffffff;
+  --text-dark: #081b3e;
+  --subtle: #cbd5e1;
+}
+
+* { box-sizing: border-box; }
+
+.hidden { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-light);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 410px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 18px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+}
+
+.menu-btn {
+  position: fixed;
+  top: 18px;
+  right: max(18px, calc(50vw - 187px));
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--gold);
+  background: rgba(8, 27, 62, 0.9);
+  color: var(--gold);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.header { margin-bottom: 24px; padding: 0 36px; }
+.title { margin: 0; font-size: 29px; font-weight: 800; line-height: 1.15; }
+.subtitle { margin: 8px 0 0; font-size: 13px; color: var(--subtle); }
+
+.gps-btn {
+  margin: 18px auto 0;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 14px;
+  background: var(--gold);
+  color: var(--text-dark);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card { border-radius: 22px; padding: 28px 18px; margin-bottom: 18px; }
+.card-prev { background: var(--card-muted); }
+.card-next { background: var(--gold); color: var(--text-dark); }
+.card-label { font-size: 15px; font-weight: 600; opacity: 0.9; }
+.prayer-name { font-size: 38px; font-weight: 800; margin: 10px 0 6px; }
+.prayer-time { font-size: 42px; font-weight: 800; letter-spacing: 0.5px; }
+.prayer-meta { margin-top: 8px; font-size: 13px; font-weight: 600; opacity: 0.85; }
+
+.sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 410px;
+  background: var(--drawer);
+  border-top: 2px solid var(--gold);
+  border-radius: 22px 22px 0 0;
+  padding: 14px 18px 26px;
+  z-index: 30;
+}
+.handle { width: 44px; height: 4px; background: var(--subtle); border-radius: 99px; margin: 0 auto 12px; opacity: 0.55; }
+.sheet-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.sheet-sub { margin: 0 0 14px; font-size: 13px; color: var(--subtle); }
+.dept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dept-pill {
+  background: var(--card-muted);
+  color: var(--text-light);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dept-pill span { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--gold); }
+.keep-btn { margin-top: 14px; background: transparent; border: none; color: var(--subtle); font-size: 13px; text-decoration: underline; cursor: pointer; }
+
+.backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 35; }
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(290px, 82vw);
+  height: 100vh;
+  background: var(--drawer);
+  border-left: 2px solid var(--gold);
+  padding: 20px 18px;
+  text-align: left;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.drawer-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.drawer-title { margin: 0; font-size: 18px; font-weight: 800; color: var(--gold); }
+.close-btn { background: transparent; border: none; color: var(--gold); font-size: 24px; cursor: pointer; }
+.prayer-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 15px; font-weight: 600; }
+.prayer-row.active { color: var(--gold); font-weight: 800; }
+.drawer-divider { border: none; border-top: 1px solid rgba(255, 255, 255, 0.14); margin: 16px 0; }
+.drawer-link { background: transparent; border: none; color: var(--text-light); padding: 10px 0; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+.drawer-panel { margin-top: 8px; padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.05); font-size: 13px; color: var(--subtle); line-height: 1.45; }
+.seg-row { display: flex; gap: 8px; margin: 10px 0; }
+.seg-btn { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid rgba(250, 204, 21, 0.45); background: transparent; color: var(--text-light); font-weight: 700; cursor: pointer; }
+.seg-btn.active { background: var(--gold); color: var(--text-dark); }
+.drawer-link {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.drawer-link.active {
+  background: rgba(250, 204, 21, 0.14);
+  color: var(--gold);
+}
+
+.drawer-panel {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--card-muted);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.5;
+}
